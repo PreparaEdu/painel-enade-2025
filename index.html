@@ -561,19 +561,21 @@ html:has(.question-dialog[open]){overflow:hidden;scrollbar-gutter:stable}.questi
 @container (max-width:790px){.nps-overview .panels{grid-template-columns:minmax(0,1fr)}}
 html{overscroll-behavior:none}
 .filter-actions{display:grid;justify-items:end;align-content:end;gap:2px}
-.filter-primary-options{display:contents}
+.filter-secondary-options{display:contents}
 #mobile-filters{display:none}
+@media (min-width:801px){.filters:has(#more[aria-expanded="false"]) #advanced{display:none}}
 @media screen and (max-width:800px){
   .canvas>.filters{padding:8px 10px}
-  .filters .filter-line:not(.advanced){grid-template-columns:minmax(0,1fr);gap:7px}
-  .filters .filter-line .search-wrap{grid-column:1}
-  .filters .filter-primary-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-  .filters .filter-actions{display:flex;align-items:center;justify-content:flex-start;gap:6px;grid-row:2}
-  .filters #mobile-filters,.filters #clear{display:inline-flex;align-items:center;justify-content:center;min-height:36px}
+  .filters .filter-line:not(.advanced){grid-template-columns:minmax(0,1fr) minmax(74px,.4fr);gap:7px}
+  .filters .filter-line .search-wrap{grid-column:1/-1}
+  .filters .filter-secondary-options{display:grid;grid-column:1/-1;grid-row:4;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .filters .filter-actions{display:flex;align-items:center;gap:6px;grid-column:1/-1;grid-row:3}
+  .filters #mobile-filters,.filters #clear{display:inline-flex;align-items:center;justify-content:center;min-height:40px}
+  .filters #clear:disabled,.filters #more{display:none}
   .filters #mobile-filters{margin-right:auto;padding:4px 10px;font-size:.85rem}
   .filters #mobile-filters::after{content:'▾';margin-left:7px}
   .filters #mobile-filters[aria-expanded="true"]::after{transform:rotate(180deg)}
-  .filters:has(#mobile-filters[aria-expanded="false"]) :is(.filter-primary-options,#more,#advanced){display:none}
+  .filters:has(#mobile-filters[aria-expanded="false"]) :is(.filter-secondary-options,#advanced){display:none}
   .filters .filter-foot{margin-top:5px;gap:4px 8px}
   .filters #chips{flex-wrap:nowrap;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
   .filters #chips .chip{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -682,14 +684,14 @@ html{overscroll-behavior:none}
               <div class="search-menu" id="search-menu" hidden><div id="suggestions" role="listbox" aria-label="Instituições e cursos disponíveis"></div><p id="search-empty" class="note" role="status" hidden></p></div>
             </div>
           </div>
-          <div class="filter-primary-options" id="filter-primary-options">
-            <label>Área de avaliação<select id="area"></select></label>
-            <label>UF<select id="uf"></select></label>
+          <label>Área de avaliação<select id="area"></select></label>
+          <label>UF<select id="uf"></select></label>
+          <div class="filter-secondary-options" id="filter-secondary-options">
             <label>Município do curso<select id="city"></select></label>
             <label>Modalidade<select id="mode"></select></label>
           </div>
           <div class="filter-actions">
-            <button type="button" id="mobile-filters" class="outline" aria-expanded="false" aria-controls="filter-primary-options more advanced">Filtros</button>
+            <button type="button" id="mobile-filters" class="outline" aria-expanded="false" aria-controls="filter-secondary-options advanced">Mais filtros</button>
             <button type="button" id="clear" class="text-button filter-clear-icon" aria-label="Limpar filtros" title="Limpar filtros">
               <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m13.5 10.5 7-7M7 11l3-3 6 6-3 3M7 11c-1 3-2.5 5-5 6 2 3 6 4.5 9 4.5 1.5-1 2.5-2.5 3-4.5L7 11Z"/>
@@ -699,7 +701,7 @@ html{overscroll-behavior:none}
             <button id="more" class="outline" aria-expanded="false" aria-controls="advanced">Mais filtros</button>
           </div>
         </div>
-        <div id="advanced" class="filter-line advanced" hidden>
+        <div id="advanced" class="filter-line advanced">
           <label>Região<select id="region"></select></label><label>Grau acadêmico<select id="degree"></select></label>
           <label>Categoria administrativa<select id="category"></select></label><label>Organização acadêmica<select id="org"></select></label>
           <label>Conceito Enade<select id="concept"></select></label>
@@ -3627,11 +3629,8 @@ document.addEventListener('click',event=>{
     if(d.remove==='query') {clearTimeout(queryTimer);state.query='';state.entity=null;$('#query').value='';}
     else {delete state.filters[d.remove];if(d.remove==='min') $('#min').value='';}
     state.index=0;reportCourseId=null;
-  } else if(id==='mobile-filters') {
-    button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')==='false'));
-    return;
-  } else if(id==='more') {
-    const open=$('#advanced').hidden;$('#advanced').hidden=!open;
+  } else if(id==='more'||id==='mobile-filters') {
+    const open=button.getAttribute('aria-expanded')==='false';
     button.setAttribute('aria-expanded',String(open));button.textContent=open?'Menos filtros':'Mais filtros';return;
   } else if(['clear','empty-clear'].includes(id)) {clear();return;}
   else if(id==='back') {state.detail=null;if(state.entity?.kind==='course') {state.entity=null;$('#query').value='';}}
