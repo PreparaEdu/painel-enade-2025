@@ -351,6 +351,11 @@ html:has(.question-dialog[open]){overflow:hidden;scrollbar-gutter:stable}.questi
 .global-report-filename button{padding:5px 9px;font-size:inherit}
 .report-downloads h2{margin-bottom:10px}
 .top-logo{display:block;width:clamp(96px,12vw,144px);height:auto;flex:none}
+.data-loading{display:flex;align-items:center;gap:14px}
+.data-loading p{margin:0}
+.data-loading-indicator{width:24px;height:24px;flex:none;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:data-loading-spin .8s linear infinite}
+@keyframes data-loading-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.data-loading-indicator{animation:none}}
 .intro-title-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px}
 #overview-download{min-height:34px;padding:5px 10px;font-size:.8rem}
 .report-downloads [role="status"]:empty{display:none}
@@ -556,6 +561,24 @@ html:has(.question-dialog[open]){overflow:hidden;scrollbar-gutter:stable}.questi
 @container (max-width:790px){.nps-overview .panels{grid-template-columns:minmax(0,1fr)}}
 html{overscroll-behavior:none}
 .filter-actions{display:grid;justify-items:end;align-content:end;gap:2px}
+.filter-primary-options{display:contents}
+#mobile-filters{display:none}
+@media screen and (max-width:800px){
+  .canvas>.filters{padding:8px 10px}
+  .filters .filter-line:not(.advanced){grid-template-columns:minmax(0,1fr);gap:7px}
+  .filters .filter-line .search-wrap{grid-column:1}
+  .filters .filter-primary-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .filters .filter-actions{display:flex;align-items:center;justify-content:flex-start;gap:6px;grid-row:2}
+  .filters #mobile-filters,.filters #clear{display:inline-flex;align-items:center;justify-content:center;min-height:36px}
+  .filters #mobile-filters{margin-right:auto;padding:4px 10px;font-size:.85rem}
+  .filters #mobile-filters::after{content:'▾';margin-left:7px}
+  .filters #mobile-filters[aria-expanded="true"]::after{transform:rotate(180deg)}
+  .filters:has(#mobile-filters[aria-expanded="false"]) :is(.filter-primary-options,#more,#advanced){display:none}
+  .filters .filter-foot{margin-top:5px;gap:4px 8px}
+  .filters #chips{flex-wrap:nowrap;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+  .filters #chips .chip{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .filters .filter-line.advanced{grid-template-columns:repeat(2,minmax(0,1fr));max-height:min(23dvh,180px)}
+}
 .filter-clear-icon{display:grid;place-items:center;width:26px;height:23px;padding:0;border-radius:5px}
 .filter-clear-icon svg{width:19px;height:19px}
 .filter-clear-icon:enabled:hover{background:var(--warm)}
@@ -659,11 +682,14 @@ html{overscroll-behavior:none}
               <div class="search-menu" id="search-menu" hidden><div id="suggestions" role="listbox" aria-label="Instituições e cursos disponíveis"></div><p id="search-empty" class="note" role="status" hidden></p></div>
             </div>
           </div>
-          <label>Área de avaliação<select id="area"></select></label>
-          <label>UF<select id="uf"></select></label>
-          <label>Município do curso<select id="city"></select></label>
-          <label>Modalidade<select id="mode"></select></label>
+          <div class="filter-primary-options" id="filter-primary-options">
+            <label>Área de avaliação<select id="area"></select></label>
+            <label>UF<select id="uf"></select></label>
+            <label>Município do curso<select id="city"></select></label>
+            <label>Modalidade<select id="mode"></select></label>
+          </div>
           <div class="filter-actions">
+            <button type="button" id="mobile-filters" class="outline" aria-expanded="false" aria-controls="filter-primary-options more advanced">Filtros</button>
             <button type="button" id="clear" class="text-button filter-clear-icon" aria-label="Limpar filtros" title="Limpar filtros">
               <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m13.5 10.5 7-7M7 11l3-3 6 6-3 3M7 11c-1 3-2.5 5-5 6 2 3 6 4.5 9 4.5 1.5-1 2.5-2.5 3-4.5L7 11Z"/>
@@ -684,7 +710,12 @@ html{overscroll-behavior:none}
           <span id="results" role="status"></span>
         </div>
       </section>
-      <div id="content"></div>
+      <div id="content">
+        <section class="panel data-loading" role="status">
+          <span class="data-loading-indicator" aria-hidden="true"></span>
+          <div><h2>Carregando dados do painel</h2><p>Estamos preparando os resultados do Enade 2025. Os filtros e o menu ficam disponíveis assim que os dados carregarem.</p></div>
+        </section>
+      </div>
       <footer class="footer">PreparaEdu Analytics <b>·</b> Inep, Enade Bacharelado e CST 2025 <b>·</b> <button class="text-button" data-page="method">Metodologia</button></footer>
     </div>
   </main>
@@ -1186,7 +1217,7 @@ function questionRadars(context,items,book,referenceCache=null) {
 }
 
 function questionsPage(rows) {
-  if(!questionData) {questionsWhenReady();return panel('Carregando as questões','<p role="status">Preparando os itens dos cadernos.</p>');}
+  if(!questionData) {questionsWhenReady();return dataLoadingPanel('Carregando as questões','Preparando os itens e as respostas dos cadernos.');}
   const context=questionContext(rows);
   const {items,versions,book}=bookletItems(itemAggregates(context));
   const shown=activeQuestions(items,book);
@@ -1391,7 +1422,7 @@ function studentsPage(coursesInScope) {
   if(studentLoadError) return panel('Dados indisponíveis','<p>O arquivo de desempenho individual não pôde ser carregado. Reabra o painel e tente novamente.</p>');
   if(!studentDataset) {
     loadStudentResults();
-    return panel('Carregando o desempenho dos estudantes','<p role="status">Preparando os registros de prova.</p>');
+    return dataLoadingPanel('Carregando o desempenho dos estudantes','Preparando os registros anonimizados das provas.');
   }
 
   const entries=[];
@@ -2013,9 +2044,13 @@ function institutionReportMarkup(rows,scope,includeStudents,band) {
 
 async function unpack(selector) {
   const element=document.querySelector(selector);
-  const response=await fetch(element.dataset.src);
-  if(!response.ok) throw new Error('Dados indisponíveis: '+selector);
-  const compressed=Uint8Array.from(atob((await response.text()).trim()),char=>char.charCodeAt(0));
+  let payload=element.textContent;
+  if(element.dataset.src) {
+    const response=await fetch(element.dataset.src);
+    if(!response.ok) throw new Error(`Dados indisponíveis (${response.status})`);
+    payload=await response.text();
+  }
+  const compressed=Uint8Array.from(atob(payload.trim()),char=>char.charCodeAt(0));
   const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
   return new Response(stream).json();
 }
@@ -2024,6 +2059,10 @@ const {courses, institutions, fields, data}=await unpack('#dataset');
 const [ID, IES, AREA, DEGREE, MODE, CITY, UF, REGION, IN, PART, MEAN, CONT, CE] = Array.from({length:13},(_,i)=>i);
 const $ = selector => document.querySelector(selector);
 const byId = new Map(courses.map(course => [course[ID], course]));
+
+function dataLoadingPanel(title,description) {
+  return `<section class="panel data-loading" role="status"><span class="data-loading-indicator" aria-hidden="true"></span><div><h2>${esc(title)}</h2><p>${esc(description)}</p></div></section>`;
+}
 const UF_REGIONS = {N:'Norte',NE:'Nordeste',CO:'Centro-Oeste',SE:'Sudeste',S:'Sul'};
 const num = new Intl.NumberFormat('pt-BR');
 const decimal = new Intl.NumberFormat('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
@@ -3588,6 +3627,9 @@ document.addEventListener('click',event=>{
     if(d.remove==='query') {clearTimeout(queryTimer);state.query='';state.entity=null;$('#query').value='';}
     else {delete state.filters[d.remove];if(d.remove==='min') $('#min').value='';}
     state.index=0;reportCourseId=null;
+  } else if(id==='mobile-filters') {
+    button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')==='false'));
+    return;
   } else if(id==='more') {
     const open=$('#advanced').hidden;$('#advanced').hidden=!open;
     button.setAttribute('aria-expanded',String(open));button.textContent=open?'Menos filtros':'Mais filtros';return;
@@ -3637,6 +3679,6 @@ window.addEventListener('beforeprint',()=>{
 bindQuestionDialog();
 render();
 
-})().catch(error => {console.error(error); document.querySelector("#content").textContent = "Não foi possível abrir o painel. Abra o arquivo no Chrome ou no Edge atualizados.";});</script>
+})().catch(error => {console.error(error); document.querySelector("#content").textContent = "Não foi possível carregar os dados do painel. Recarregue a página para tentar novamente.";});</script>
 </body>
 </html>
