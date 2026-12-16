@@ -643,6 +643,68 @@ html{overscroll-behavior:none}
 .student-component-legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:10px}
 .student-component-legend span{display:inline-flex;align-items:center;gap:5px}
 .student-component-legend i{width:9px;height:9px;border-radius:2px}
+
+/* Diagnóstico Executivo — isolated report layout */
+.exec-toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:14px;background:#fff;border:1px solid var(--line);padding:18px;border-radius:12px;margin-bottom:20px}
+.exec-toolbar label{display:grid;gap:6px;font-size:.8rem;font-weight:650;flex:1;min-width:220px}
+.exec-toolbar select,.exec-toolbar input{width:100%;border:1px solid #bcc7d4;border-radius:7px;min-height:40px;padding:8px;background:#fff;color:var(--ink);font-size:.85rem}
+.exec-toolbar .exec-contact-setting{flex:0.8}.exec-toolbar .actions{margin:0}.exec-toolbar .note{width:100%;margin:0}
+.exec-welcome{padding:38px;max-width:850px;margin:24px auto;background:white;border:1px solid var(--line);border-radius:14px}
+.exec-welcome h2{font-size:1.6rem;letter-spacing:-.04em}.exec-welcome p{color:var(--muted);line-height:1.6}.exec-welcome ol{padding-left:20px;line-height:1.9}
+.exec-preview-caption{display:flex;justify-content:space-between;gap:15px;max-width:794px;margin:0 auto 13px;font-size:.8rem;color:var(--muted)}
+.exec-report{--ex-ink:#202f45;--ex-orange:#df5417;--ex-muted:#5b697b;color:var(--ex-ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.45}
+.exec-sheet{box-sizing:border-box;width:100%;max-width:794px;min-height:1123px;margin:0 auto 24px;padding:42px 44px 28px;background:white;box-shadow:0 5px 26px #25324712;border:1px solid #dce2ea;display:flex;flex-direction:column;gap:17px;position:relative;overflow-wrap:anywhere}
+.exec-report .exec-sheet p{margin:0;font-size:12px;line-height:1.55}.exec-report .exec-sheet h1{font-size:36px;line-height:1.04;letter-spacing:-.055em;margin:9px 0 13px;color:#1e2d43;font-weight:750;max-width:560px}
+.exec-report .exec-sheet h2{font-size:18px;line-height:1.2;letter-spacing:-.03em;margin:0 0 9px;color:#1e2d43}
+.exec-report .exec-sheet h3{font-size:13px;margin:0 0 5px;color:#1e2d43}.exec-report .exec-sheet .exec-kicker{font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:750;color:#ab4113}
+.exec-brandline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid #dce2ea;font-size:10px;color:var(--ex-muted)}
+.exec-brand{display:flex;align-items:center;gap:8px;font-size:16px;letter-spacing:-.04em;color:#253247}.exec-brand b{display:grid;place-items:center;border-radius:7px;background:#ff6215;color:#fff;width:28px;height:28px;font-size:19px}.exec-brand span{font-weight:750}
+.exec-institution{padding:11px 14px;background:#f2f5f8;border-left:3px solid #ff6215}.exec-institution strong{display:block;font-size:14px;line-height:1.35}.exec-institution small{font-size:10px;color:var(--ex-muted);display:block;margin-top:4px}
+.exec-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.exec-stat{padding:12px 10px;background:#f4f6f9;border-radius:8px;min-width:0}.exec-stat strong{display:block;font-size:25px;line-height:1.15;letter-spacing:-.04em;margin-bottom:5px}.exec-stat span{display:block;font-size:10px;color:#49576b}.exec-stat small{display:block;font-size:9px;color:var(--ex-muted);margin-top:5px}.exec-stat.attention{background:#fff1e8}.exec-stat.attention strong{color:#a94316}
+.exec-reading{border-left:3px solid #d45a25;padding:12px 15px;background:#fff8f3}.exec-reading.positive{border-color:#24725c;background:#eff8f4}.exec-reading strong{font-weight:750}
+.exec-report .exec-sheet .exec-small{font-size:10px;color:var(--ex-muted);line-height:1.5}.exec-report .exec-sheet .exec-section-intro{color:var(--ex-muted);font-size:11px;margin-bottom:10px}
+.exec-table{border-collapse:collapse;width:100%;font-size:11px;table-layout:fixed;margin:0}.exec-table thead th{padding:9px 7px;border-bottom:1px solid #cdd5df;background:#edf1f6;color:#435168;font-size:9px;text-align:right;font-weight:650;white-space:normal}.exec-table th:first-child{text-align:left;width:40%}.exec-table tbody th,.exec-table td{padding:10px 7px;border-bottom:1px solid #e6eaf0;text-align:right;vertical-align:top;font-variant-numeric:tabular-nums}.exec-table tbody th{text-align:left;font-weight:650}.exec-table small{display:block;font-size:9px;font-weight:400;color:#667487;line-height:1.35;margin-top:3px}.exec-table .exec-bad{color:#aa421d;font-weight:700}.exec-table .exec-good{color:#24725c;font-weight:700}
+.exec-teaser{height:42px;position:relative;margin-top:1px;overflow:hidden;pointer-events:none}.exec-teaser:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#fff 96%)}.exec-teaser-line{display:flex;align-items:center;justify-content:space-between;padding:8px;font-size:10px;opacity:.33}.exec-teaser-line i{display:block;width:35%;height:5px;border-radius:4px;background:#8698ac}.exec-teaser-line i+ i{width:12%}.exec-more{padding:11px 13px;border:1px dashed #c5cfdb;border-radius:7px;background:#f8fafc;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px}.exec-more a{font-weight:700;color:#a23e13;white-space:nowrap}
+.exec-insights{display:grid;gap:10px}.exec-insight{padding:13px 15px;border:1px solid #dce3eb;border-radius:8px}.exec-insight em{font-size:9px;text-transform:uppercase;font-style:normal;color:#aa451a;letter-spacing:.1em;font-weight:750;display:block;margin-bottom:5px}
+.exec-histogram{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;height:145px;margin-top:12px;padding-bottom:22px;position:relative}.exec-hist-col{display:flex;flex-direction:column;align-items:center;justify-content:end;min-width:0;position:relative;gap:5px}.exec-hist-col strong{font-size:9px;white-space:nowrap;font-weight:650}.exec-hist-col i{width:75%;background:#d15b20;min-height:2px;border-radius:3px 3px 0 0}.exec-hist-col.higher i{background:#45667d}.exec-hist-col span{position:absolute;bottom:-19px;font-size:8px;white-space:nowrap;color:#5b697b}.exec-hist-col.cutoff{border-left:1px dashed #64748b}.exec-chart-legend{display:flex;gap:18px;margin-top:10px;font-size:10px;color:#5b697b}.exec-chart-legend b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;background:#d15b20}.exec-chart-legend span+span b{background:#45667d}
+.exec-nps-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.exec-nps{padding:16px;background:#f2f5f8;border-radius:9px}.exec-nps>strong{display:block;font-size:32px;letter-spacing:-.05em;margin:8px 0}.exec-nps-bar{display:flex;height:6px;border-radius:4px;overflow:hidden;margin:10px 0}.exec-nps-bar i{background:#d86b67}.exec-nps-bar i:nth-child(2){background:#c7963c}.exec-nps-bar i:nth-child(3){background:#267b66}
+.exec-cta{background:#243248;color:#fff;padding:22px;border-radius:9px;margin-top:2px}.exec-report .exec-sheet .exec-cta h2{color:white;font-size:21px;max-width:500px}.exec-report .exec-sheet .exec-cta p{color:#e0e7ef;font-size:11px}.exec-cta a{display:inline-block;color:#fff;background:#aa3e0b;border:1px solid #ff9d68;border-radius:6px;padding:9px 14px;margin-top:14px;text-decoration:none;font-size:11px;font-weight:700}.exec-cta small{display:block;margin-top:9px;font-size:9px;color:#d2dce8;overflow-wrap:anywhere}
+.exec-footer{margin-top:auto;padding-top:14px;border-top:1px solid #dce2ea;display:grid;grid-template-columns:1fr auto;gap:5px 20px;color:#667487;font-size:9px}.exec-footer p{grid-column:1/-1}.exec-footer a{color:#667487}
+#print-content .exec-report .exec-sheet{max-width:none;width:100%;min-height:1000px;padding:0;margin:0;border:0;box-shadow:none;gap:15px}
+@media(max-width:720px){.exec-sheet{padding:26px 20px;min-height:1000px;gap:16px}.exec-report .exec-sheet h1{font-size:29px}.exec-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.exec-nps-grid{grid-template-columns:1fr}.exec-table{font-size:10px}.exec-table th:first-child{width:35%}.exec-toolbar{padding:14px}.exec-more{align-items:start;flex-direction:column}.exec-preview-caption{flex-direction:column;gap:4px}}
+@media print{#print-content .exec-report .exec-sheet{break-after:page;break-inside:avoid;min-height:250mm}#print-content .exec-report .exec-sheet:last-child{break-after:auto}#print-content .exec-report{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+
+/* Contextual vector icons remain sharp in print and in the PDF export. */
+.exec-report .exec-stat{--exec-card-accent:#466581;--exec-card-tint:#e7eef5;padding:14px 11px 12px;border:1px solid #dfe6ee;border-bottom:2px solid #a7bace;border-radius:9px;background:linear-gradient(145deg,#fff,#f3f6fa);box-shadow:0 2px 4px #25324706}
+.exec-report .exec-stat-attention{--exec-card-accent:#a94316;--exec-card-tint:#ffe8d7;border-bottom-color:#df9b72}
+.exec-report .exec-stat-attention.attention{background:linear-gradient(145deg,#fff9f4,#fff0e5);border-color:#f0d7c7;border-bottom-color:#df9b72}
+.exec-report .exec-stat-grades{--exec-card-accent:#70588e;--exec-card-tint:#eee8f7;border-bottom-color:#b5a3cf}
+.exec-report .exec-stat-nps{--exec-card-accent:#286e60;--exec-card-tint:#e4f2ed;border-bottom-color:#8bbbac}
+.exec-report .exec-stat-value{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:9px;min-height:31px}
+.exec-report .exec-stat-value strong{margin:0;font-size:25px;white-space:nowrap}
+.exec-report .exec-stat-icon{display:flex;align-items:center;justify-content:center;flex:none;width:29px;height:29px;border-radius:8px;background:var(--exec-card-tint);color:var(--exec-card-accent);font-style:normal}
+.exec-stat-icon svg{display:block;width:19px;height:19px}
+.exec-report .exec-stat>span{font-weight:600;font-size:10px;color:#435168}
+.exec-report .exec-stat small{line-height:1.4}
+
+
+/* Compact scheduling invitation follows the explanation of the full analysis. */
+.exec-report .exec-sheet .exec-value-proposition h2{font-size:16px;margin:0 0 7px}
+.exec-report .exec-sheet .exec-value-proposition p{font-size:11px;line-height:1.6;color:#4e5f74}
+.exec-report .exec-sheet .exec-cta.exec-cta-compact{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:15px 17px;border-radius:8px;margin-top:0}
+.exec-report .exec-sheet .exec-cta.exec-cta-compact h2{font-size:14px;line-height:1.3;margin:0 0 5px;letter-spacing:-.02em}
+.exec-report .exec-sheet .exec-cta.exec-cta-compact p{font-size:10px;line-height:1.4}
+.exec-cta.exec-cta-compact a{margin:0;padding:9px 11px;font-size:10px;white-space:nowrap}
+.exec-cta.exec-cta-compact small{margin-top:5px;font-size:8px}
+@media(max-width:520px){.exec-report .exec-sheet .exec-cta.exec-cta-compact{grid-template-columns:1fr}.exec-cta.exec-cta-compact a{justify-self:start}}
+
+
+/* Printed invitations are plain text, without hyperlinks or outgoing arrows. */
+.exec-more .exec-more-label{font-weight:700;color:#a23e13}
+.exec-cta.exec-cta-compact .exec-cta-label{display:inline-block;color:#fff;background:#aa3e0b;border:1px solid #ff9d68;border-radius:6px;padding:9px 11px;font-size:10px;font-weight:700;white-space:nowrap}
+@media(max-width:520px){.exec-cta.exec-cta-compact .exec-cta-label{justify-self:start}}
+
 </style>
 <body>
 <div class="app" id="app">
@@ -651,6 +713,7 @@ html{overscroll-behavior:none}
     <button type="button" id="sidebar-toggle" aria-controls="sidebar" aria-expanded="true" aria-label="Recolher menu lateral" title="Recolher menu lateral"><i aria-hidden="true">‹</i></button>
     <nav aria-label="Módulos">
       <button data-page="overview" aria-label="Panorama" title="Panorama"><i aria-hidden="true">▦</i><span>Panorama</span></button>
+      <button data-page="executive" aria-label="Diagnóstico Executivo" title="Diagnóstico Executivo"><i aria-hidden="true">▧</i><span>Diagnóstico Executivo</span></button>
       <button data-page="courses" aria-label="Cursos e desempenho" title="Cursos e desempenho"><i aria-hidden="true">▤</i><span>Cursos e desempenho</span></button>
       <button data-page="questions" aria-label="Questões da prova" title="Questões da prova"><i aria-hidden="true">◈</i><span>Questões da prova</span></button>
       <button data-page="students" aria-label="Desempenho dos estudantes" title="Desempenho dos estudantes"><i aria-hidden="true">▥</i><span>Desempenho dos estudantes</span></button>
@@ -1717,7 +1780,15 @@ async function renderInstitutionalPdf(markup,onPage) {
 
     startPage();
     for(const section of report.children) {
-      if(section.classList.contains('global-report-chapter')) {
+      if(section.classList.contains('exec-sheet')) {
+        await finishPage();
+        startPage();
+        const executiveSheet=section.cloneNode(true);
+        article.append(executiveSheet);
+        // Keep each executive sheet on one PDF page, including unusually long labels.
+        const executiveHeight=article.getBoundingClientRect().height;
+        if(executiveHeight>contentHeight) executiveSheet.style.zoom=String((contentHeight-2)/executiveHeight);
+      } else if(section.classList.contains('global-report-chapter')) {
         await finishPage();
         startPage();
         for(const child of section.children) await add(child);
@@ -2095,6 +2166,7 @@ const searchTerms = new Map(courses.map(c=>[c[ID],norm([c[ID],c[IES],c[AREA],c[U
 const names = Object.entries(institutions).map(([code,[name,acronym]])=>({code,name,acronym,text:norm(`${code} ${name} ${acronym}`)})).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
 const state = {page:'overview',filters:{},query:'',entity:null,index:0,sort:'concept-band',detail:null,benchmark:'peers',benchmarkCategory:'',benchmarkMin:0,comparisonIds:[],score:'NT_GER',band:'',report:'executive'};
 const pageTexts = {
+  executive:['Diagnóstico Executivo','Uma leitura compacta dos microdados para iniciar uma conversa com a gestão.'],
   overview:['Panorama do Enade','Explore participação, conceitos e resultados dos cursos.'],
   courses:['Cursos e desempenho','Selecione um curso para comparar notas e participação com os seus pares.'],
   questions:['Questões da prova','Compare acertos por item e veja quais alternativas foram escolhidas.'],
@@ -2238,6 +2310,158 @@ function overviewChoicePanel(rows) {
   const choiceField='QE_I12';
   return panel('Motivo da escolha da instituição',categoryView(aggregate(rows,choiceField),choiceField,'profile'));
 }
+
+// Executive report: limited preview, institution-specific evidence and explicit bases.
+const executiveSettings={contact:'https://www.preparaedu.com.br/'};
+try {const saved=new URL(localStorage.getItem('preparaedu-executive-contact'));if(['https:','http:'].includes(saved.protocol)&&!saved.username&&!saved.password)executiveSettings.contact=saved.href;}catch {}
+const executivePeerCache=new Map();
+function executiveStatIcon(kind) {
+  const paths={
+    courses:'<path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 12v5c3 2 7 2 10 0v-5M21 9v7"/>',
+    attention:'<path d="m10.3 4.8-7 12.1A2 2 0 0 0 5 20h14a2 2 0 0 0 1.7-3.1l-7-12.1a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 3v.1"/>',
+    grades:'<path d="M4 4v16h16M8 16v-4m5 4V8m5 8v-6"/><path d="M6 10h14" stroke-dasharray="2 3"/>',
+    nps:'<path d="M7 10H4v10h3m0-10 5-7a2 2 0 0 1 2 2v4h4a3 3 0 0 1 3 3l-1 6a2 2 0 0 1-2 2H7V10Z"/>'
+  };
+  return '<i class="exec-stat-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+paths[kind]+'</svg></i>';
+}
+
+function executiveInstitution(rows) {
+  const ids=[...new Set(rows.map(c=>c[IES]))];
+  return ids.length===1?ids[0]:null;
+}
+function executiveGrades(rows) {
+  const bins=overviewGradeBins(rows), n=sum(bins,x=>x), below=sum(bins.slice(0,6),x=>x);
+  return {bins,n,below,rate:n?100*below/n:null};
+}
+function executivePeers(course) {
+  const key=JSON.stringify([course[IES],course[AREA],course[MODE]]);
+  if(!executivePeerCache.has(key)) {
+    const peers=courses.filter(c=>c[IES]!==course[IES]&&c[AREA]===course[AREA]&&c[MODE]===course[MODE]);
+    const valid=peers.filter(c=>courseGradeBins(c).some(n=>n>0));
+    const result=executiveGrades(valid);
+    executivePeerCache.set(key,{...result,count:valid.length,usable:valid.length>=3&&result.n>=30});
+  }
+  return executivePeerCache.get(key);
+}
+function executiveCourseStats(course) {
+  const grade=executiveGrades([course]), peers=executivePeers(course);
+  const band=/^[1-5]$/.test(String(course[CE]))?Number(course[CE]):null;
+  return {course,...grade,peers,band,gap:grade.n>=10&&peers.usable?grade.rate-peers.rate:null};
+}
+function executivePriority(a,b) {
+  return (a.band??Infinity)-(b.band??Infinity)
+    || (Number.isFinite(a.course[CONT])?a.course[CONT]:Infinity)-(Number.isFinite(b.course[CONT])?b.course[CONT]:Infinity)
+    || (b.rate??-Infinity)-(a.rate??-Infinity)
+    || String(a.course[ID]).localeCompare(String(b.course[ID]),'pt-BR',{numeric:true});
+}
+function executiveModel(rows) {
+  const stats=rows.map(executiveCourseStats).sort(executivePriority);
+  const grades=executiveGrades(rows), weak=stats.filter(c=>c.band!=null&&c.band<3);
+  const comparable=stats.filter(c=>c.gap!=null), worse=comparable.filter(c=>c.gap>=.05);
+  const gaps=[...comparable].sort((a,b)=>b.gap-a.gap||executivePriority(a,b));
+  const formation=experienceFields.map((field,index)=>{
+    const counts=aggregate(rows,field),n=sum(counts.slice(0,6),x=>x);
+    return {label:experienceLabels[index],score:formationScore(counts),n};
+  }).filter(x=>x.n>=10&&x.score!=null).sort((a,b)=>a.score-b.score||a.label.localeCompare(b.label,'pt-BR'));
+  const recommendations=recommendationQuestions.map(([field,label])=>({label,...npsNumbers(rows,field)}));
+  const third=formation.length>0||recommendations.some(x=>x.n>0);
+  return {stats,grades,weak,comparable,worse,gaps,formation,recommendations,pages:third?3:2};
+}
+function executiveCourseName(c) {
+  return `${esc(titleCase(c[AREA]))}<small>${esc(c[CITY])}/${esc(c[UF])} · ${esc(c[MODE])} · Cód. ${esc(c[ID])}</small>`;
+}
+function executiveMore(total) {
+  if(total<=5) return '';
+  // Decorative continuation only: undisplayed records are never embedded in the report.
+  return `<div class="exec-teaser" aria-hidden="true"><div class="exec-teaser-line"><span>O diagnóstico continua</span><i></i><i></i></div><div class="exec-teaser-line"><i></i><i></i></div></div>
+    <div class="exec-more"><span><strong>Mais ${int(total-5)} ${total-5===1?'resultado':'resultados'}</strong> ${total-5===1?'compõe':'compõem'} esta análise.</span><span class="exec-more-label">Aprofundar com a PreparaEdu</span></div>`;
+}
+function executiveCourseTable(stats,comparison=false) {
+  return `<table class="exec-table"><thead><tr><th scope="col">Curso</th>${comparison?'<th scope="col">Abaixo de 60</th><th scope="col">Pares Brasil</th><th scope="col">Diferença</th>':'<th scope="col">Conceito</th><th scope="col">Abaixo de 60</th><th scope="col">Base de notas*</th>'}</tr></thead><tbody>${stats.slice(0,5).map(s=>`<tr><th scope="row">${executiveCourseName(s.course)}</th>${comparison?
+    `<td>${pct(s.below,s.n)}</td><td>${s.peers.usable?pct(s.peers.below,s.peers.n):'—'}<small>${s.peers.usable?`${int(s.peers.count)} cursos · ${int(s.peers.n)} notas`:'Base insuficiente'}</small></td><td class="${s.gap>0?'exec-bad':s.gap<0?'exec-good':''}">${s.gap==null?'—':`${signed(s.gap)} p.p.`}${s.n<10?'<small>Base pequena</small>':''}</td>`:
+    `<td class="${s.band!=null&&s.band<3?'exec-bad':''}">${s.band??'SC'}</td><td>${pct(s.below,s.n)}</td><td>${int(s.n)}${s.n>0&&s.n<10?'<small>Base pequena</small>':''}</td>`}</tr>`).join('')}</tbody></table>${executiveMore(stats.length)}`;
+}
+function executiveFooter(page,total) {
+  return `<footer class="exec-footer"><span>PreparaEdu · Onde a avaliação vira inteligência<br><span>preparaedu.com.br</span></span><span>${page} / ${total}</span><p class="exec-small">Fonte: Inep · Enade 2025, bacharelados e cursos superiores de tecnologia. Síntese dos cursos do recorte; não representa todos os cursos da instituição.</p></footer>`;
+}
+function executiveBrand(section) {
+  return `<div class="exec-brandline"><div class="exec-brand"><b>P</b><span>PreparaEdu</span></div><span>ENADE 2025 · ${esc(section)}</span></div>`;
+}
+function executiveCTA() {
+  return `<section class="exec-value-proposition"><h2>Há mais resultados para conhecer.</h2><p>Esta é uma amostra das análises que a PreparaEdu reúne a partir dos microdados do Enade 2025. Na apresentação completa, você poderá conhecer os resultados dos cursos avaliados da sua instituição, compará-los com pares e explorar o desempenho por componente e questão, a distribuição das notas, o perfil dos estudantes, a avaliação da formação, a percepção da prova e os indicadores de recomendação, conforme os dados disponíveis.</p></section>
+    <section class="exec-cta exec-cta-compact"><div><h2>Conheça os resultados completos da sua instituição.</h2><p>Agende uma apresentação com a equipe PreparaEdu.</p></div><span class="exec-cta-label">Agendar apresentação</span></section>`;
+}
+function executiveHistogram({bins,n}) {
+  if(!n) return '<p class="exec-small">Não há notas gerais disponíveis para representar a distribuição.</p>';
+  const max=Math.max(1,...bins);
+  return `<div class="exec-histogram" role="img" aria-label="Distribuição das notas gerais em dez faixas, de zero a cem">${bins.map((count,i)=>`<div class="exec-hist-col ${i>=6?'higher':''} ${i===6?'cutoff':''}"><strong>${pct(count,n)}</strong><i style="height:${Math.max(2,count/max*95)}px"></i><span>${i*10}–${(i+1)*10}</span></div>`).join('')}</div><div class="exec-chart-legend"><span><b></b>Abaixo de 60</span><span><b></b>60 ou mais</span></div>`;
+}
+function executiveReportMarkup(rows) {
+  const id=executiveInstitution(rows);
+  if(id==null) return '';
+  const m=executiveModel(rows), total=m.pages, name=instLabel(id), valid=m.stats.filter(x=>x.band!=null).length;
+  const attention=m.weak.length>0;
+  const summary=attention
+    ? `<strong>${int(m.weak.length)} de ${int(valid)} cursos com conceito divulgado estão nas faixas 1 ou 2.</strong> Esses cursos abrem a leitura de prioridades; a distribuição das notas e a comparação com pares ajudam a dimensionar os pontos de atenção.`
+    : valid?`<strong>Os ${int(valid)} cursos com conceito divulgado estão nas faixas 3 a 5.</strong> A próxima leitura investiga diferenças entre os cursos e a distribuição das notas, para identificar oportunidades de aprofundamento mesmo entre resultados favoráveis.`
+    : '<strong>O recorte não tem conceitos divulgados nas faixas 1 a 5.</strong> As notas e respostas disponíveis acrescentam contexto, sem substituir o conceito oficial.';
+  const unknown=m.stats.length-valid;
+  const selected=m.gaps[0];
+  const comparisonText=selected&&selected.gap>=.05
+    ? `<strong>${esc(titleCase(selected.course[AREA]))} tem ${pct(selected.below,selected.n)} das notas abaixo de 60</strong>, ${dec(selected.gap)} pontos percentuais acima dos pares. A leitura reúne ${int(selected.n)} notas do curso e ${int(selected.peers.n)} dos pares; vale aprofundar componentes e questões.`
+    : selected?`<strong>Nenhum dos ${int(m.comparable.length)} cursos com base comparável supera os pares na proporção abaixo de 60.</strong> O resultado é favorável nesta medida. A análise por faixas permite investigar a distribuição para além do conceito.`
+    : '<strong>O recorte não reúne base suficiente para uma comparação estável com pares.</strong> Apresentamos a distribuição disponível e preservamos as bases; diferenças nacionais ficam indisponíveis nesta prévia.';
+  const courseList=m.comparable.length?m.gaps:m.stats;
+  const npsCourse=m.recommendations[0], npsInstitution=m.recommendations[1];
+  const experienceText=npsCourse.n>=10&&npsInstitution.n>=10
+    ? `O NPS do curso é <strong>${signed(npsCourse.score)}</strong> e o da instituição é <strong>${signed(npsInstitution.score)}</strong>. As perguntas têm bases próprias. A recomendação complementa a leitura acadêmica e não mede, isoladamente, aprendizagem.`
+    : 'As respostas disponíveis complementam a leitura dos resultados acadêmicos. Bases pequenas exigem cautela; ausência de resposta não significa avaliação negativa.';
+  return `<article class="exec-report">
+    <section class="exec-sheet" aria-label="Página 1: prioridades da instituição">
+      ${executiveBrand('Diagnóstico executivo')}
+      <header><p class="exec-kicker">Uma leitura para a gestão</p><h1>Onde concentrar<br>a atenção.</h1><p>Resultados, contexto e oportunidades de aprofundamento para orientar a próxima conversa sobre a qualidade da formação.</p></header>
+      <div class="exec-institution"><strong>${esc(name)}</strong><small>IES ${esc(id)} · ${esc(filterLabel())}</small></div>
+      <div class="exec-stats">
+        <div class="exec-stat exec-stat-courses"><div class="exec-stat-value"><strong>${int(rows.length)}</strong>${executiveStatIcon('courses')}</div><span>Cursos no recorte</span><small>${int(valid)} com conceito divulgado</small></div>
+        <div class="exec-stat exec-stat-attention ${attention?'attention':''}"><div class="exec-stat-value"><strong>${int(m.weak.length)}</strong>${executiveStatIcon('attention')}</div><span>Conceitos 1 e 2</span><small>${unknown?`${int(unknown)} sem conceito nas faixas 1–5`:'Todos com conceito disponível'}</small></div>
+        <div class="exec-stat exec-stat-grades"><div class="exec-stat-value"><strong>${pct(m.grades.below,m.grades.n)}</strong>${executiveStatIcon('grades')}</div><span>Notas abaixo de 60</span><small>${int(m.grades.n)} notas disponíveis</small></div>
+        <div class="exec-stat exec-stat-nps"><div class="exec-stat-value"><strong>${signed(npsInstitution.score)}</strong>${executiveStatIcon('nps')}</div><span>NPS da instituição</span><small>${int(npsInstitution.n)} respostas válidas${npsInstitution.n>0&&npsInstitution.n<10?' · Base pequena':''}</small></div>
+      </div>
+      <div class="exec-reading ${attention?'':'positive'}"><p>${summary}</p></div>
+      <section><h2>Cursos em ordem de atenção</h2><p class="exec-section-intro">Menor conceito primeiro, seguido do menor conceito contínuo. Sem conceito ao final. Prévia de até cinco cursos.</p>${executiveCourseTable(m.stats)}<p class="exec-small" style="margin-top:9px">* Quantidade de estudantes que fizeram a prova e têm nota geral disponível.</p></section>
+      <p class="exec-small">NPS da instituição: percentual de promotores (notas 9–10) menos detratores (notas 0–6), entre respostas válidas de 0 a 10. Escala de −100 a +100. O corte de 60 é uma referência analítica, não uma nota oficial de aprovação. </p>
+      ${executiveFooter(1,total)}
+    </section>
+    <section class="exec-sheet" aria-label="Página 2: além do conceito">
+      ${executiveBrand('Além do conceito')}
+      <header><p class="exec-kicker">O que os microdados acrescentam</p><h1>Uma nota não conta<br>a história inteira.</h1><p>${esc(name)}</p></header>
+      <div class="exec-reading"><p>${m.grades.n?`<strong>${int(m.grades.below)} estudantes (${pct(m.grades.below,m.grades.n)}) ficaram abaixo de 60</strong>, entre ${int(m.grades.n)} notas disponíveis. A distribuição revela como as notas se concentram e acrescenta contexto ao conceito de cada curso.`:'Não há notas gerais disponíveis no recorte. A ausência de base é mantida explícita, sem atribuir desempenho aos cursos.'}</p></div>
+      <section><h2>Como as notas se distribuem</h2><p class="exec-section-intro">Percentual de estudantes por faixa de nota geral no recorte.</p>${executiveHistogram(m.grades)}</section>
+      <div class="exec-insight"><em>Leitura com referência nacional</em><p>${comparisonText}</p></div>
+      <section><h2>${m.comparable.length?'Onde a distância para os pares é maior':'Cursos e bases disponíveis'}</h2><p class="exec-section-intro">${m.comparable.length?'Diferença mais desfavorável primeiro. Sinal positivo: maior proporção abaixo de 60.':'Até cinco cursos em ordem de atenção. Diferenças indisponíveis quando a base é insuficiente.'}</p>${executiveCourseTable(courseList,true)}</section>
+      <p class="exec-small">Pares Brasil: outras instituições da mesma área e modalidade, sem a própria IES; percentuais ponderados pelas notas disponíveis. Comparação exige pelo menos 10 notas no curso, 3 cursos pares e 30 notas nos pares. Faixas: limite inferior incluído e superior excluído, exceto 90–100. Referências usam o Brasil inteiro, independentemente dos filtros do recorte.</p>
+      ${total===2?executiveCTA():''}${executiveFooter(2,total)}
+    </section>
+    ${total===3?`<section class="exec-sheet" aria-label="Página 3: experiência e próximos passos">
+      ${executiveBrand('Experiência e próximos passos')}
+      <header><p class="exec-kicker">A voz dos estudantes</p><h1>O que a experiência<br>acrescenta à análise.</h1><p>${esc(name)}</p></header>
+      <div class="exec-nps-grid">${m.recommendations.map(r=>`<section class="exec-nps"><h3>${esc(r.label)}</h3><strong>${signed(r.score)}</strong><p class="exec-small">NPS · ${int(r.n)} respostas válidas${r.n>0&&r.n<10?' · Base pequena':''}</p>${r.n?`<div class="exec-nps-bar" aria-hidden="true"><i style="width:${100*r.detractors/r.n}%"></i><i style="width:${100*r.neutral/r.n}%"></i><i style="width:${100*r.promoters/r.n}%"></i></div><p class="exec-small">${pct(r.promoters,r.n)} promotores · ${pct(r.detractors,r.n)} detratores</p>`:''}</section>`).join('')}</div>
+      <div class="exec-reading"><p>${experienceText}</p></div>
+      ${m.formation.length?`<section><h2>Dimensões da formação para aprofundar</h2><p class="exec-section-intro">Menores notas de percepção primeiro. Respostas agregadas dos cursos do recorte.</p><table class="exec-table"><thead><tr><th scope="col">Dimensão</th><th scope="col">Nota / 100</th><th scope="col">Respostas válidas</th></tr></thead><tbody>${m.formation.slice(0,5).map(x=>`<tr><th scope="row">${esc(x.label)}</th><td>${dec(x.score)}</td><td>${int(x.n)}</td></tr>`).join('')}</tbody></table>${executiveMore(m.formation.length)}</section><p class="exec-small">Índice de percepção calculado das respostas 1–6: (média − 1) ÷ 5 × 100. “Não sei” e “Não se aplica” ficam fora. Cada item tem sua base; apenas dimensões com 10 respostas válidas ou mais. A posição relativa não determina avaliação negativa.</p>`:'<p class="exec-small">Não há dimensões de formação com pelo menos 10 respostas válidas no recorte.</p>'}
+      ${executiveCTA()}
+      <p class="exec-small">NPS = percentual de notas 9–10 menos percentual de notas 0–6; notas 7–8 entram na base. Escala de −100 a +100. Achados descritivos não estabelecem causas nem garantem resultados futuros.</p>
+      ${executiveFooter(3,total)}
+    </section>`:''}
+  </article>`;
+}
+function executiveView(rows) {
+  const id=executiveInstitution(rows);
+  const toolbar=`<div class="exec-toolbar"><label>Instituição do diagnóstico<select id="executive-institution">${options(names.map(x=>[x.code,`${x.acronym?`${x.acronym} · `:''}${x.name} (IES ${x.code})`]),id??'','Selecione uma instituição')}</select></label>${id!=null?'<button class="primary" id="executive-download">Baixar diagnóstico PDF</button>':''}<p class="note" id="executive-download-status" role="status">${id!=null?'A prévia respeita os filtros ativos. São exibidos até cinco resultados por tabela.':'Selecione uma instituição para gerar uma leitura personalizada de duas a três páginas.'}</p></div>`;
+  if(id==null) return toolbar+`<section class="exec-welcome"><p class="eyebrow">INTELIGÊNCIA PARA A CONVERSA COMERCIAL</p><h2>Um diagnóstico que abre a conversa.</h2><p>Selecione a instituição acima. Os microdados ganham uma leitura executiva, com prioridades, contexto e um convite para aprofundar.</p><ol><li><strong>Prioridades:</strong> conceitos e cursos em ordem de atenção.</li><li><strong>Além da média:</strong> distribuição das notas e comparação com pares.</li><li><strong>Próximos passos:</strong> experiência dos estudantes e contato com a PreparaEdu.</li></ol><p>O documento mostra até cinco resultados por tabela e sinaliza a continuidade da análise.</p></section>`;
+  const model=executiveModel(rows);
+  return toolbar+`<div class="exec-preview-caption"><span>PRÉVIA DO DOCUMENTO · ${model.pages} PÁGINAS</span><span>Até 5 resultados por tabela · ${int(rows.length)} cursos no recorte</span></div><div id="executive-preview">${executiveReportMarkup(rows)}</div>`;
+}
+
 
 function overview(rows) {
   const institutional=state.entity?.kind==='ies'?institutionCard(state.entity.code):'';
@@ -3366,7 +3590,7 @@ function render({refreshFilters=true}={}) {
     else button.removeAttribute('aria-current');
   }
   const detailCourse=state.detail && rows.find(c=>c[ID]===state.detail);
-  const pages={overview:()=>overview(rows),courses:()=>detailCourse?detail(detailCourse):courseTable(rows),questions:()=>questionsPage(rows),students:()=>studentsPage(rows),profile:()=>profile(rows),experience:()=>experience(rows),perception:()=>perception(rows),nps:()=>nps(rows),report:()=>report(rows),method:methodology};
+  const pages={executive:()=>executiveView(rows),overview:()=>overview(rows),courses:()=>detailCourse?detail(detailCourse):courseTable(rows),questions:()=>questionsPage(rows),students:()=>studentsPage(rows),profile:()=>profile(rows),experience:()=>experience(rows),perception:()=>perception(rows),nps:()=>nps(rows),report:()=>report(rows),method:methodology};
   $('#content').innerHTML=rows.length||state.page==='method'?pages[state.page]():`<div class="empty"><h2>Nenhum curso encontrado</h2><p>Remova um filtro ou busque pelo nome, pela sigla ou pelo código.</p><button class="outline" id="empty-clear">Limpar filtros</button></div>`;
 }
 
@@ -3456,6 +3680,31 @@ $('#query').addEventListener('keydown',event=>{
 
 document.addEventListener('change',event=>{
   const {id,value}=event.target;
+  if(id==='executive-institution') {
+    if(!value) {clear();return;}
+    const selected=names.find(item=>String(item.code)===value);
+    if(!selected) return;
+    clearTimeout(queryTimer);
+    state.entity={kind:'ies',code:selected.code,label:selected.name};
+    state.query=selected.name;state.filters={};state.index=0;state.detail=null;
+    $('#query').value=selected.name;$('#min').value='';
+    toggleSuggestions(false);render();return;
+  }
+  if(id==='executive-contact') {
+    try {
+      const url=new URL(value);
+      if(!['https:','http:'].includes(url.protocol)||url.username||url.password) throw new Error();
+      executiveSettings.contact=url.href;
+      try {localStorage.setItem('preparaedu-executive-contact',url.href);} catch {}
+      $('#executive-contact-status').textContent='';
+      const preview=$('#executive-preview');
+      if(preview) preview.innerHTML=executiveReportMarkup(activeRows);
+    } catch {
+      $('#executive-contact-status').textContent='Informe um link completo com https://.';
+      event.target.value=executiveSettings.contact;
+    }
+    return;
+  }
   if(id==='survey-question-filter') {
     surveyQuestionSelections[event.target.dataset.surveyKind]=value;
     const list=$('#survey-chart-list');
@@ -3530,6 +3779,7 @@ document.addEventListener('click',event=>{
   }
   if(id==='formation-print') {window.print();return;}
   if(id==='formation-download') {downloadPageReport(activeRows,button,'Questionário dos estudantes',formationPrintReport);return;}
+  if(id==='executive-download') {if(executiveInstitution(activeRows)!=null) downloadPageReport(activeRows,button,'Diagnóstico Executivo',executiveReportMarkup);return;}
   if(id==='overview-download') {downloadPageReport(activeRows,button,'Panorama do Enade',overviewPdfMarkup);return;}
   if(id==='global-report-copy-name') {copyInstitutionalPdfName();return;}
   if(id==='global-report-download') {downloadInstitutionReport(activeRows,$('#global-report-students').checked);return;}
@@ -3670,7 +3920,7 @@ document.addEventListener('click',event=>{
 });
 
 window.addEventListener('beforeprint',()=>{
-  const surveyReport={experience:formationPrintReport,perception:perceptionPrintReport}[state.page];
+  const surveyReport={executive:executiveReportMarkup,experience:formationPrintReport,perception:perceptionPrintReport}[state.page];
   $('#print-content').innerHTML=surveyReport && activeRows.length
     ? surveyReport(activeRows)
     : reportBody(activeRows);
